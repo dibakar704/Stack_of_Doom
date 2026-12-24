@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Snap Break — Crisp&amp;Snap Arcade</title>
+  <meta name="description" content="Fast wafer-and-chocolate arcade game with procedural Web Audio sound, saved leaderboards, and a live beat-your-best loop built in plain HTML, CSS, and JavaScript." />
+  <meta property="og:title" content="Snap Break" />
+  <meta property="og:description" content="Fast wafer-and-chocolate arcade game with procedural Web Audio sound, saved leaderboards, and a live beat-your-best loop built in plain HTML, CSS, and JavaScript." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#1a0f0a" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="brand-mark" viewBox="0 0 40 40">
+      <rect x="3" y="6" width="16" height="28" rx="3" transform="rotate(-11 11 20)" fill="#7a3b1d" stroke="#ffd166" stroke-width="1.8" />
+      <rect x="6.5" y="10" width="9" height="8.5" rx="1.5" transform="rotate(-11 11 14)" fill="#5a2912" />
+      <rect x="6.5" y="21.5" width="9" height="8.5" rx="1.5" transform="rotate(-11 11 25)" fill="#5a2912" />
+      <rect x="21" y="6" width="16" height="28" rx="3" transform="rotate(11 29 20)" fill="#964924" stroke="#ffd166" stroke-width="1.8" />
+      <rect x="24.5" y="10" width="9" height="8.5" rx="1.5" transform="rotate(11 29 14)" fill="#6f3317" />
+      <rect x="24.5" y="21.5" width="9" height="8.5" rx="1.5" transform="rotate(11 29 25)" fill="#6f3317" />
+      <path d="M21 5 L17.5 19 L22 20 L18.5 35" fill="none" stroke="#ffd166" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="icon-sound-on" viewBox="0 0 24 24">
+      <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" />
+      <path d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.2a9.5 9.5 0 0 1 0 13.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </symbol>
+    <symbol id="icon-sound-off" viewBox="0 0 24 24">
+      <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" />
+      <path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24">
+      <rect x="6" y="5" width="4.5" height="14" rx="1.2" fill="currentColor" />
+      <rect x="13.5" y="5" width="4.5" height="14" rx="1.2" fill="currentColor" />
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="M7 5l12 7-12 7V5z" fill="currentColor" />
+    </symbol>
+    <symbol id="icon-trophy" viewBox="0 0 24 24">
+      <path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+    </symbol>
+    <symbol id="icon-swipe" viewBox="0 0 24 24">
+      <path d="M4 18C9 15 13 10 19 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M14 5h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path d="M12 3l2.6 5.6L21 9.5l-4.5 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L3 9.5l6.4-.9L12 3z" fill="currentColor" />
+    </symbol>
+    <symbol id="icon-hazard" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" />
+      <path d="M8.5 8.5l7 7M15.5 8.5l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </symbol>
+    <symbol id="icon-snow" viewBox="0 0 24 24">
+      <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </symbol>
+    <symbol id="icon-meme" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2" />
+      <circle cx="9" cy="10" r="1.4" fill="currentColor" />
+      <circle cx="15" cy="10" r="1.4" fill="currentColor" />
+      <path d="M8 14.5c1.4 2 6.6 2 8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </symbol>
+    <symbol id="meme-gigachad" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#26180f" />
+      <path d="M16 14h32l4 18-8 22H20L12 32z" fill="#e5b887" stroke="#ffd166" stroke-width="2.2" />
+      <path d="M14 21l4-9h28l4 9-5 3H19z" fill="#1e110a" />
+      <rect x="17" y="25" width="13" height="8" rx="2" fill="#0d0d10" stroke="#ffd166" stroke-width="1.5" />
+      <rect x="34" y="25" width="13" height="8" rx="2" fill="#0d0d10" stroke="#ffd166" stroke-width="1.5" />
+      <path d="M30 28h4" stroke="#ffd166" stroke-width="2" />
+      <path d="M19 27l5 4M36 27l5 4" stroke="rgba(255,255,255,0.65)" stroke-width="1.4" stroke-linecap="round" />
+      <path d="M24 44h16" stroke="#4a2815" stroke-width="2.8" stroke-linecap="round" />
+      <path d="M26 50l6 2 6-2" stroke="#8a5a36" stroke-width="2" fill="none" stroke-linecap="round" />
+      <path d="M52 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd166" />
+    </symbol>
+    <symbol id="meme-surprised" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#3a1614" />
+      <circle cx="32" cy="34" r="22" fill="#fbbf24" stroke="#fff4e4" stroke-width="2" />
+      <circle cx="17" cy="14" r="7" fill="#fbbf24" stroke="#fff4e4" stroke-width="2" />
+      <circle cx="47" cy="14" r="7" fill="#fbbf24" stroke="#fff4e4" stroke-width="2" />
+      <circle cx="24" cy="29" r="5" fill="#fff" />
+      <circle cx="40" cy="29" r="5" fill="#fff" />
+      <circle cx="24" cy="29" r="2.6" fill="#18181b" />
+      <circle cx="40" cy="29" r="2.6" fill="#18181b" />
+      <circle cx="18" cy="38" r="4.5" fill="#ef4444" opacity="0.88" />
+      <circle cx="46" cy="38" r="4.5" fill="#ef4444" opacity="0.88" />
+      <ellipse cx="32" cy="43" rx="6" ry="8" fill="#450a0a" stroke="#18181b" stroke-width="1.8" />
+      <path d="M27 46c2-2 8-2 10 0" fill="#fb7185" />
+    </symbol>
+    <symbol id="meme-troll" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#2b1215" />
+      <ellipse cx="32" cy="33" rx="23" ry="20" fill="#f5f5f4" stroke="#ef4444" stroke-width="2.2" />
+      <path d="M15 24l11-2M49 24l-11-2" stroke="#18181b" stroke-width="3" stroke-linecap="round" />
+      <circle cx="22" cy="27" r="3" fill="#18181b" />
+      <circle cx="42" cy="27" r="3" fill="#18181b" />
+      <path d="M14 36c6 12 30 12 36 0 1 11-8 15-18 15s-19-4-18-15z" fill="#18181b" />
+      <path d="M16 37h32v5H16z" fill="#fff" />
+      <path d="M22 37v8M28 37v9M34 37v9M40 37v8" stroke="#18181b" stroke-width="1.6" />
+      <path d="M19 44h26" stroke="#18181b" stroke-width="1.4" />
+    </symbol>
+    <symbol id="meme-fire" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#3b1d0a" />
+      <path d="M32 6c6 9 16 14 16 28 0 11-7 22-16 22S16 45 16 34c0-9 5-16 9-20-1 5 1 7 3 8 0-7 2-12 4-16z" fill="#f97316" />
+      <path d="M32 20c4 5 9 9 9 18 0 7-4 13-9 13s-9-6-9-13c0-6 4-11 9-18z" fill="#fde047" />
+      <circle cx="32" cy="39" r="14" fill="#fcd34d" stroke="#7c2d12" stroke-width="1.8" />
+      <path d="M20 35h24v6c0 2-2 4-5 4h-4l-3-4-3 4h-4c-3 0-5-2-5-4z" fill="#18181b" />
+      <path d="M23 36l4 5M37 36l4 5" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M26 48c3 2.5 9 2.5 12 0" stroke="#7c2d12" stroke-width="2.2" fill="none" stroke-linecap="round" />
+    </symbol>
+    <symbol id="meme-cry" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#142336" />
+      <circle cx="32" cy="32" r="22" fill="#facc15" stroke="#93c5fd" stroke-width="2" />
+      <rect x="20" y="25" width="7" height="31" rx="3" fill="#38bdf8" />
+      <rect x="37" y="25" width="7" height="31" rx="3" fill="#38bdf8" />
+      <path d="M18 24l9-3M46 24l-9-3" stroke="#713f12" stroke-width="2.8" stroke-linecap="round" />
+      <path d="M19 27h9M36 27h9" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+      <path d="M24 46c3-7 13-7 16 0" fill="#7f1d1d" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="meme-bigbrain" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#0d2b2e" />
+      <circle cx="32" cy="32" r="24" fill="rgba(45,212,191,0.18)" />
+      <circle cx="32" cy="32" r="19" fill="#f3d5a5" stroke="#2dd4bf" stroke-width="2.4" />
+      <path d="M18 18c4-7 24-7 28 0" fill="none" stroke="#99f6e4" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M24 30l-5-2 5-2 2-4 2 4 5 2-5 2-2 4z" fill="#5eead4" />
+      <path d="M40 30l-5-2 5-2 2-4 2 4 5 2-5 2-2 4z" fill="#5eead4" />
+      <path d="M25 43c4 3 10 3 14 0" stroke="#115e59" stroke-width="2.5" fill="none" stroke-linecap="round" />
+    </symbol>
+    <symbol id="meme-stonks" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#0f291e" />
+      <path d="M8 50l14-12 10 7 22-27" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M42 18h12v12" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="28" cy="32" r="14" fill="#e5e7eb" stroke="#34d399" stroke-width="2" />
+      <circle cx="23" cy="29" r="2.1" fill="#18181b" />
+      <circle cx="33" cy="29" r="2.1" fill="#18181b" />
+      <path d="M22 37c4 2.5 8 1.5 11-1.5" stroke="#18181b" stroke-width="2.2" fill="none" stroke-linecap="round" />
+    </symbol>
+    <symbol id="meme-cat" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#291f1b" />
+      <path d="M16 26l-2-14 12 8h12l12-8-2 14c4 5 5 11 4 17-2 10-10 14-20 14s-18-4-20-14c-1-6 0-12 4-17z" fill="#d6d3d1" stroke="#ffd166" stroke-width="2" />
+      <path d="M16 16l7 5-6 3zM48 16l-7 5 6 3z" fill="#fda4af" />
+      <circle cx="24" cy="33" r="6" fill="#fff" stroke="#1c1917" stroke-width="1.6" />
+      <circle cx="40" cy="33" r="6" fill="#fff" stroke="#1c1917" stroke-width="1.6" />
+      <circle cx="24" cy="33" r="3.4" fill="#1c1917" />
+      <circle cx="40" cy="33" r="3.4" fill="#1c1917" />
+      <circle cx="22.8" cy="31.5" r="1.2" fill="#fff" />
+      <circle cx="38.8" cy="31.5" r="1.2" fill="#fff" />
+      <path d="M30 40h4l-2 3z" fill="#f472b6" />
+      <path d="M26 45c2 2 4 2 6 0 2 2 4 2 6 0" stroke="#1c1917" stroke-width="2" fill="none" stroke-linecap="round" />
+    </symbol>
+  </svg>
+
+  <div class="app-shell" id="appShell">
+    <header class="top-bar" id="topBar">
+      <button type="button" class="brand-lockup" id="brandHomeBtn" aria-label="Crisp &amp; Snap home">
+        <svg class="brand-icon" aria-hidden="true"><use href="#brand-mark" /></svg>
+        <span class="brand-wordmark brand-cut" data-text="Crisp&amp;Snap"><span>Crisp&amp;Snap</span></span>
+      </button>
+
+      <div class="header-hud" id="headerHud" aria-live="polite" hidden>
+        <div class="hud-metric hud-metric--level" id="hudLevelWrap" hidden>
+          <span class="hud-label">Level</span>
+          <span class="hud-value" id="hudLevel">L1</span>
+        </div>
+        <div class="hud-metric">
+          <span class="hud-label">Score</span>
+          <span class="hud-value" id="hudScore">0</span>
+        </div>
+        <div class="hud-metric hud-metric--combo" id="hudComboWrap">
+          <span class="hud-label">Combo</span>
+          <span class="hud-value" id="hudCombo">x1</span>
+        </div>
+        <div class="hud-metric hud-metric--timer">
+          <span class="hud-label" id="hudTimerLabel">Time</span>
+          <span class="hud-value" id="hudTimer">75.0s</span>
+        </div>
+        <div class="hud-lives" id="hudLives" aria-label="Lives" hidden>
+          <span class="life-bar" data-life="0"></span>
+          <span class="life-bar" data-life="1"></span>
+          <span class="life-bar" data-life="2"></span>
+          <span class="life-bar" data-life="3"></span>
+          <span class="life-bar" data-life="4"></span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn meme-toggle-btn is-on" id="memeToggleBtn" aria-label="Toggle memes" aria-pressed="true" title="Memes ON/OFF (X)">
+          <svg aria-hidden="true"><use href="#icon-meme" /></svg>
+          <span class="icon-btn-text" id="memeToggleText">Memes</span>
+        </button>
+        <button type="button" class="icon-btn" id="openBoardBtn" aria-label="Open leaderboard" title="Leaderboard">
+          <svg aria-hidden="true"><use href="#icon-trophy" /></svg>
+          <span class="icon-btn-text">Board</span>
+        </button>
+        <button type="button" class="icon-btn" id="muteBtn" aria-label="Toggle sound" aria-pressed="false" title="Mute / Unmute (M)">
+          <svg id="muteIcon" aria-hidden="true"><use href="#icon-sound-on" /></svg>
+        </button>
+        <button type="button" class="icon-btn" id="pauseBtn" aria-label="Pause game" title="Pause (P)" hidden>
+          <svg aria-hidden="true"><use href="#icon-pause" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="rival-strip" id="rivalStrip" hidden>
+      <div class="rival-track-wrap">
+        <div class="rival-meta">
+          <span id="rivalStatus">Target: Best 0</span>
+          <span class="rival-sep" aria-hidden="true">·</span>
+          <span id="rivalRank">Rank #—</span>
+        </div>
+        <div class="rival-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="rivalProgressBar">
+          <div class="rival-fill" id="rivalFill"></div>
+          <div class="rival-marker" id="rivalMarker" title="Personal Best"></div>
+        </div>
+      </div>
+      <div class="fever-wrap">
+        <div class="rival-meta">
+          <span id="feverLabel">Gold Fever</span>
+          <span id="feverPct">0%</span>
+        </div>
+        <div class="fever-track" id="feverTrack">
+          <div class="fever-fill" id="feverFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <main class="stage" id="stage">
+      <canvas id="gameCanvas" aria-label="Snap Break arcade game board"></canvas>
+
+      <div class="banner-layer" id="bannerLayer" aria-live="polite"></div>
+
+      <div class="meme-stage" id="memeStage" aria-live="polite"></div>
+
+      <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+      <section class="overlay overlay--title" id="titleOverlay" aria-label="Game start screen">
+        <div class="title-layout">
+          <div class="title-hero">
+            <p class="eyebrow">Crisp&amp;Snap Arcade · Problem 7</p>
+            <h1 class="hero-title hero-cut" data-text="Snap Break" aria-label="Snap Break">
+              <span>Snap Break</span>
+              <svg class="cut-slash" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="-2" y1="62" x2="102" y2="38" stroke="#140b07" stroke-width="5.5" />
+                <line x1="-2" y1="62" x2="102" y2="38" stroke="#ffd166" stroke-width="2.1" />
+                <line x1="-2" y1="62" x2="102" y2="38" stroke="#fff7d6" stroke-width="0.9" />
+              </svg>
+            </h1>
+            <p class="hero-subtitle">Break flying chocolate bars before they drop, chain multi-snaps into Gold Fever, and chase the top of the leaderboard.</p>
+
+            <div class="mode-switch" role="tablist" aria-label="Select game mode" id="modeSwitch">
+              <button type="button" class="mode-btn is-active" role="tab" aria-selected="true" data-mode="levels">Levels</button>
+              <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="blitz">Blitz 90s</button>
+              <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="endless">Endless</button>
+              <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="hardcore">Hardcore 60s</button>
+            </div>
+
+            <div class="level-picker" id="levelPicker" aria-label="Choose campaign level">
+              <div class="level-picker-head">
+                <span id="levelPickerSummary">Level 1 · Cocoa Kitchen</span>
+                <span id="levelTotalStars">0 / 18 ★</span>
+              </div>
+              <div class="level-grid" id="levelGrid"></div>
+            </div>
+
+            <div class="title-best-line" id="titleBestLine">
+              <span>Your Best: <strong id="titleBestScore">0</strong></span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span>#1 Record: <strong id="titleTopScore">0</strong></span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span id="titlePlayerTag">Player</span>
+            </div>
+
+            <div class="title-cta-row">
+              <button type="button" class="btn btn--primary btn--lg" id="startBtn">
+                <svg aria-hidden="true"><use href="#icon-play" /></svg>
+                <span>Play Now</span>
+              </button>
+              <button type="button" class="btn btn--secondary btn--lg" id="titleBoardBtn">
+                <svg aria-hidden="true"><use href="#icon-trophy" /></svg>
+                <span>Leaderboard</span>
+              </button>
+            </div>
+
+            <ul class="how-strip" aria-label="Quick controls">
+              <li>
+                <svg aria-hidden="true"><use href="#icon-swipe" /></svg>
+                <span>Swipe or tap bars to snap</span>
+              </li>
+              <li>
+                <svg aria-hidden="true"><use href="#icon-star" /></svg>
+                <span>Gold bars boost Fever</span>
+              </li>
+              <li>
+                <svg aria-hidden="true"><use href="#icon-snow" /></svg>
+                <span>Mint freezes time</span>
+              </li>
+              <li>
+                <svg aria-hidden="true"><use href="#icon-hazard" /></svg>
+                <span>Dodge burnt tiles</span>
+              </li>
+            </ul>
+          </div>
+
+          <aside class="title-preview" aria-label="Top scores preview">
+            <div class="panel-head">
+              <h2 class="panel-title">Top 5 · <span id="previewModeName">Levels</span></h2>
+              <button type="button" class="text-link" id="previewViewAllBtn">View All</button>
+            </div>
+            <ol class="mini-board" id="titleMiniBoard"></ol>
+            <div class="panel-foot-row">
+              <span id="titleAchieveSummary">0 / 8 badges unlocked</span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span>Space to start</span>
+            </div>
+            <div class="meme-soundbar" id="titleMemeBar" aria-label="Meme soundboard">
+              <span class="meme-soundbar-label">Meme SFX</span>
+              <div class="meme-sfx-btns">
+                <button type="button" class="meme-sfx-btn" data-meme-sfx="boom" title="Vine Boom">BOOM</button>
+                <button type="button" class="meme-sfx-btn" data-meme-sfx="horn" title="Airhorn">HORN</button>
+                <button type="button" class="meme-sfx-btn" data-meme-sfx="bonk" title="Bonk">BONK</button>
+                <button type="button" class="meme-sfx-btn" data-meme-sfx="sad" title="Sad Trombone">WAH</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="overlay overlay--countdown" id="countdownOverlay" aria-live="assertive" hidden>
+        <div class="countdown-num" id="countdownNum">3</div>
+        <div class="countdown-sub" id="countdownSub">Get ready to snap</div>
+      </section>
+
+      <section class="overlay overlay--modal" id="pauseOverlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+        <div class="modal-card modal-card--compact">
+          <div class="modal-head">
+            <h2 class="modal-title" id="pauseTitle">Game Paused</h2>
+            <p class="modal-sub" id="pauseMeta">Blitz 45s · Score 0</p>
+          </div>
+          <div class="audio-row">
+            <label for="volumeSlider">Sound Volume</label>
+            <input type="range" id="volumeSlider" min="0" max="100" step="5" value="80" />
+            <span class="volume-val" id="volumeVal">80%</span>
+          </div>
+          <div class="meme-soundbar meme-soundbar--modal" aria-label="Meme soundboard">
+            <span class="meme-soundbar-label">Meme SFX</span>
+            <div class="meme-sfx-btns">
+              <button type="button" class="meme-sfx-btn" data-meme-sfx="boom">BOOM</button>
+              <button type="button" class="meme-sfx-btn" data-meme-sfx="horn">HORN</button>
+              <button type="button" class="meme-sfx-btn" data-meme-sfx="bonk">BONK</button>
+              <button type="button" class="meme-sfx-btn" data-meme-sfx="sad">WAH</button>
+            </div>
+          </div>
+          <div class="modal-actions-stack">
+            <button type="button" class="btn btn--primary" id="resumeBtn">Resume</button>
+            <button type="button" class="btn btn--secondary" id="pauseRestartBtn">Restart Run</button>
+            <button type="button" class="btn btn--secondary" id="pauseBoardBtn">Leaderboard</button>
+            <button type="button" class="btn btn--ghost" id="pauseHomeBtn">Back to Title</button>
+          </div>
+          <p class="key-hint">Keys: P/Esc resume · R restart · M mute · X memes</p>
+        </div>
+      </section>
+
+      <section class="overlay overlay--modal" id="gameOverOverlay" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle" hidden>
+        <div class="modal-card modal-card--result">
+          <div class="result-top">
+            <p class="result-kicker" id="resultKicker">Run Complete · Level 1</p>
+            <h2 class="result-title" id="gameOverTitle">Sweet Break!</h2>
+            <div class="result-stars" id="resultStars" aria-label="Level stars" hidden></div>
+            <div class="result-score-row">
+              <span class="result-score" id="finalScore">0</span>
+              <span class="result-delta" id="resultDelta">0 pts</span>
+            </div>
+          </div>
+
+          <div class="result-meme-card" id="resultMemeCard" hidden>
+            <svg class="result-meme-face" id="resultMemeFace" aria-hidden="true"><use href="#meme-stonks" /></svg>
+            <div class="result-meme-copy">
+              <span class="result-meme-top" id="resultMemeTop">CERTIFIED</span>
+              <strong class="result-meme-bot" id="resultMemeBot">NOT BAD. RUN IT BACK.</strong>
+            </div>
+          </div>
+
+          <div class="compare-bars" aria-label="Score comparison">
+            <div class="compare-row">
+              <span class="compare-label">This Run</span>
+              <div class="compare-track"><div class="compare-fill compare-fill--run" id="cmpRunBar"></div></div>
+              <span class="compare-val" id="cmpRunVal">0</span>
+            </div>
+            <div class="compare-row">
+              <span class="compare-label">Your Best</span>
+              <div class="compare-track"><div class="compare-fill compare-fill--best" id="cmpBestBar"></div></div>
+              <span class="compare-val" id="cmpBestVal">0</span>
+            </div>
+            <div class="compare-row">
+              <span class="compare-label">#1 Leader</span>
+              <div class="compare-track"><div class="compare-fill compare-fill--top" id="cmpTopBar"></div></div>
+              <span class="compare-val" id="cmpTopVal">0</span>
+            </div>
+          </div>
+
+          <dl class="stat-grid">
+            <div class="stat-cell">
+              <dt>Bars Snapped</dt>
+              <dd id="statSnapped">0</dd>
+            </div>
+            <div class="stat-cell">
+              <dt>Max Combo</dt>
+              <dd id="statCombo">x1</dd>
+            </div>
+            <div class="stat-cell">
+              <dt>Best Multi</dt>
+              <dd id="statMulti">1</dd>
+            </div>
+            <div class="stat-cell">
+              <dt>Accuracy</dt>
+              <dd id="statAccuracy">0%</dd>
+            </div>
+          </dl>
+
+          <form class="save-form" id="saveScoreForm">
+            <div class="save-form-copy">
+              <strong id="savePromptTitle">Save to Leaderboard</strong>
+              <span id="savePromptSub">Projected rank #1</span>
+            </div>
+            <div class="save-input-row">
+              <input type="text" id="playerNameInput" maxlength="16" placeholder="Your name" autocomplete="off" aria-label="Player name for leaderboard" />
+              <button type="submit" class="btn btn--primary" id="saveScoreBtn">Save Score</button>
+            </div>
+          </form>
+
+          <div class="result-saved-msg" id="resultSavedMsg" hidden>
+            <span id="resultSavedText">Saved to Leaderboard!</span>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn--primary btn--lg" id="nextLevelBtn" hidden>
+              <svg aria-hidden="true"><use href="#icon-play" /></svg>
+              <span id="nextLevelBtnText">Next Level</span>
+            </button>
+            <button type="button" class="btn btn--primary btn--lg" id="playAgainBtn">
+              <svg aria-hidden="true"><use href="#icon-play" /></svg>
+              <span>Play Again</span>
+            </button>
+            <button type="button" class="btn btn--secondary" id="resultBoardBtn">Leaderboard</button>
+            <button type="button" class="btn btn--ghost" id="copyScoreBtn">Copy Score</button>
+          </div>
+          <p class="key-hint">Press Space or Enter to beat your best right away</p>
+        </div>
+      </section>
+
+      <section class="overlay overlay--modal" id="boardOverlay" role="dialog" aria-modal="true" aria-labelledby="boardTitle" hidden>
+        <div class="modal-card modal-card--board">
+          <div class="board-head">
+            <div>
+              <h2 class="modal-title" id="boardTitle">Leaderboard</h2>
+              <p class="modal-sub">Saved locally in your browser · Top 10 per mode</p>
+            </div>
+            <button type="button" class="icon-btn" id="closeBoardBtn" aria-label="Close leaderboard">
+              <svg aria-hidden="true"><use href="#icon-close" /></svg>
+            </button>
+          </div>
+
+          <div class="board-tabs" role="tablist" aria-label="Leaderboard mode tabs" id="boardTabs">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-mode="levels">Levels</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="blitz">Blitz 90s</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="endless">Endless</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="hardcore">Hardcore 60s</button>
+          </div>
+
+          <div class="board-table-wrap">
+            <table class="board-table">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Player</th>
+                  <th scope="col" class="num">Combo</th>
+                  <th scope="col" class="num">Score</th>
+                </tr>
+              </thead>
+              <tbody id="boardTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="achieve-section">
+            <div class="achieve-head">
+              <h3>Milestones</h3>
+              <span id="achieveCount">0 / 8</span>
+            </div>
+            <div class="achieve-grid" id="achieveGrid"></div>
+          </div>
+
+          <div class="board-footer">
+            <div class="name-pref">
+              <label for="defaultNameInput">Default name</label>
+              <input type="text" id="defaultNameInput" maxlength="16" placeholder="Player" autocomplete="off" />
+            </div>
+            <div class="reset-wrap">
+              <button type="button" class="btn btn--ghost btn--sm" id="resetBoardBtn">Reset Board</button>
+              <span class="reset-confirm" id="resetConfirm" hidden>
+                <span>Clear all scores?</span>
+                <button type="button" class="btn btn--danger btn--sm" id="confirmResetBtn">Confirm</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="cancelResetBtn">Cancel</button>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
