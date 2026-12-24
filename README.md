@@ -76,3 +76,15 @@ git clone https://github.com/dibakar704/Stack_of_Doom.git
 cd Stack_of_Doom
 open index.html
 Use code with caution.
+
+Team Details
+Team Name: Stack of Doom
+
+Team Members:
+1. Dibakar
+2. Tanmay
+3. Surya
+4. Nit
+
+
+	 
