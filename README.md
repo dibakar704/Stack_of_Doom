@@ -78,6 +78,7 @@ open index.html
 Use code with caution.
 
 Team Details
+
 Team Name: Stack of Doom
 
 Team Members:
